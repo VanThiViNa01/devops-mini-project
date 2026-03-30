@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Trang Chủ</title>
+</head>
+<body>
+    <h1>Giao diện Frontend</h1>
+    <a href="/about.html">Xem thông tin cá nhân (Trang /about)</a>
+    <br><br>
+    <input type="text" id="itemName" placeholder="Nhập dữ liệu...">
+    <button onclick="addItem()">Gửi (POST)</button>
+    <h3>Dữ liệu từ DB:</h3>
+    <ul id="itemList"></ul>
+    <script>
+        const API_URL = 'http://localhost:3000/api/items';
+        async function fetchItems() {
+            const res = await fetch(API_URL);
+            const data = await res.json();
+            document.getElementById('itemList').innerHTML = data.data.map(i => `<li>${i.name}</li>`).join('');
+        }
+        async function addItem() {
+            const name = document.getElementById('itemName').value;
+            await fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name })
+            });
+            fetchItems();
+        }
+        fetchItems();
+    </script>
+</body>
+</html>

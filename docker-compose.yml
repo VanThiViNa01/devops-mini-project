@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: devops_backend
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    depends_on:
+      - database
+
+  frontend:
+    build: ./frontend
+    container_name: devops_frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+  database:
+    image: mongo:latest
+    container_name: devops_database
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
